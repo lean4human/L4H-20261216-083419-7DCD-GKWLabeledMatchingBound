@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "908ee3ad1fb70c7245c038611e957f98464ebb3cf6d2a8c65def1abc02b41831",
-      "source": {
-        "revision": "a09891020eca40ec06af8495f693ff22720cc1c0",
-        "path": "README.md",
-        "sha256": "33baf384164e0f738e3214453bf6c544e28d12150ebb6cefb993e1d3379c11b9",
-        "authors": [
-          "Manting Guo",
-          "Peiru Kuang",
-          "Yan Wang"
-        ],
-        "locator": "p. 21, Lemma A.1",
-        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition."
-      },
       "reading": {
         "en": {
           "statement": "For fixed $r\\ge3$ there is $C_r>0$ such that if $\\delta=(1+\\binom r2\\Delta_2)/K\\le1/2$, then the number of labeled perfect matchings is at most $(K/e^{r-1})^{N/r}\\exp(C_r N\\delta^{1/(r-1)})$.",
@@ -37,7 +23,45 @@
           "title": "共度受限的带标号完美匹配计数",
           "value": "平行边使局部选择的重数得以保留。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "With fewer than two vertices the maximum pair codegree is zero.",
+        "correspondence": {
+          "conclusion": "For fixed $r\\ge3$ there is $C_r>0$ such that if $\\delta=(1+\\binom r2\\Delta_2)/K\\le1/2$, then the number of labeled perfect matchings is at most $(K/e^{r-1})^{N/r}\\exp(C_r N\\delta^{1/(r-1)})$.",
+          "correspondence": "Each label maps to a vertex set and need not be injective. Unique incidence in the chosen label set is the perfect matching condition.",
+          "definitions": "Use a finite $r$-uniform multihypergraph on $N$ vertices with distinct edge labels, maximum degree at most $K>0$ and maximum pair codegree $\\Delta_2$, counting multiplicity. A perfect matching covers each vertex exactly once.",
+          "hypotheses": "Use a finite $r$-uniform multihypergraph on $N$ vertices with distinct edge labels, maximum degree at most $K>0$ and maximum pair codegree $\\Delta_2$, counting multiplicity. A perfect matching covers each vertex exactly once.",
+          "reviewer": "site-review-ug0i1dLJfLSBVXZYX6Y4LI36_ZqPk0RJMdABEzwzH3Y",
+          "scope": "p. 21, Lemma A.1",
+          "source_statement": "Lemma A.1 . Fix an integer r\\geq 3 . Let \\mathcal{H} be an r -uniform multihypergraph on N vertices, with distinguishable parallel edges, maximum degree at most K , and maximum codegree \\Delta_{2} , both counted with multiplicities. If the ratio satisfies \\delta=\\frac{1+\\binom{r}{2}\\Delta_{2}}{K}\\leq\\frac{1}{2}, then its number M(\\mathcal{H}) of labeled perfect matchings satisfies M(\\mathcal{H})\\leq\\left(\\frac{K}{e^{r-1}}\\right)^{N/r}\\exp\\bigl(O_{r}(N\\delta^{1/(r-1)})\\bigr). (A.1)"
+        },
+        "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+        "domains": "Use a finite $r$-uniform multihypergraph on $N$ vertices with distinct edge labels, maximum degree at most $K>0$ and maximum pair codegree $\\Delta_2$, counting multiplicity. A perfect matching covers each vertex exactly once.",
+        "evidence": {
+          "audit_sha256": "890041d5b2d21aa65ea1dc527dcc767f31b0e29434a084daa8cf4271d80e9c05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c2d2b231d6136af99da442da24727a3518c6eb4f9b9c1d1b95cacfd16a54cf54"
+        },
+        "nonvacuity": "Disjoint edges with sufficiently large degree bound satisfy the ratio hypothesis.",
+        "preparer": "site-publication-a09891020eca40ec06af8495f693ff22720cc1c0",
+        "reviewer": "site-review-ug0i1dLJfLSBVXZYX6Y4LI36_ZqPk0RJMdABEzwzH3Y",
+        "source_sha256": "33baf384164e0f738e3214453bf6c544e28d12150ebb6cefb993e1d3379c11b9",
+        "target_digest": "908ee3ad1fb70c7245c038611e957f98464ebb3cf6d2a8c65def1abc02b41831"
+      },
+      "source": {
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 21, Lemma A.1",
+        "path": "README.md",
+        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+        "revision": "a09891020eca40ec06af8495f693ff22720cc1c0",
+        "sha256": "33baf384164e0f738e3214453bf6c544e28d12150ebb6cefb993e1d3379c11b9"
+      },
+      "state": "ready",
+      "target_digest": "908ee3ad1fb70c7245c038611e957f98464ebb3cf6d2a8c65def1abc02b41831"
     }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With fewer than two vertices the pair degree is zero.",
+      "clause": "subcube-23",
+      "conclusion": "The number of matchings is at most the printed bound.",
+      "definitions": "A matching is a set of labels that covers each vertex once.",
+      "dependencies": "Uses finite sets, labels and real powers.",
+      "hypotheses": "The ratio of the lemma is at most one half.",
+      "nonvacuity": "Disjoint edges with a large degree bound are admissible.",
+      "quantifiers": "The constant depends only on the uniformity.",
+      "scope_and_credit": "The credit to Guo, Kuang and Wang matches the edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c2d2b231d6136af99da442da24727a3518c6eb4f9b9c1d1b95cacfd16a54cf54",
+  "repository": "lean4human/L4H-20261216-083419-7DCD-GKWLabeledMatchingBound",
+  "reviewer_operation": "site-review-ug0i1dLJfLSBVXZYX6Y4LI36_ZqPk0RJMdABEzwzH3Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The lemma bounds the number of labeled perfect matchings of a uniform hypergraph with parallel edges. The target has a labeled family of vertex sets of equal size, the bounds on degree and pair degree with multiplicity, the printed ratio with its bound one half, and the printed estimate.",
+  "source_digest": "33baf384164e0f738e3214453bf6c544e28d12150ebb6cefb993e1d3379c11b9",
+  "target_id": "proposition"
+}
