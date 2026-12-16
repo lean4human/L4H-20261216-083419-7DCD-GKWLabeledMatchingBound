@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma A.1 . Fix an integer r\\geq 3 . Let \\mathcal{H} be an r -uniform multihypergraph on N vertices, with distinguishable parallel edges, maximum degree at most K , and maximum codegree \\Delta_{2} , both counted with multiplicities. If the ratio satisfies \\delta=\\frac{1+\\binom{r}{2}\\Delta_{2}}{K}\\leq\\frac{1}{2}, then its number M(\\mathcal{H}) of labeled perfect matchings satisfies M(\\mathcal{H})\\leq\\left(\\frac{K}{e^{r-1}}\\right)^{N/r}\\exp\\bigl(O_{r}(N\\delta^{1/(r-1)})\\bigr). (A.1)",
+      "id": "subcube-23",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 3 ≤ r → ∃ C : ℝ, 0 < C ∧\n    ∀ N m : ℕ, ∀ E : Fin m → Finset (Fin N), (∀ i, (E i).card = r) →\n    ∀ K : ℝ, 0 < K →\n    (∀ v, ((Finset.univ.filter fun i => v ∈ E i).card : ℝ) ≤ K) →\n    let Δ := Finset.univ.sup fun p : Fin N × Fin N =>\n      if p.1 ≠ p.2 then (Finset.univ.filter fun i => p.1 ∈ E i ∧ p.2 ∈ E i).card else 0\n    let δ := (1 + (Nat.choose r 2 : ℝ) * Δ)/K\n    let M := Finset.univ.filter fun S : Finset (Fin m) =>\n      ∀ v : Fin N, ∃! i, i ∈ S ∧ v ∈ E i\n    δ ≤ 1/2 → (M.card : ℝ) ≤ (K / Real.exp (r-1 : ℝ))^((N:ℝ)/r) *\n      Real.exp (C * N * δ^(1/((r:ℝ)-1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a09891020eca40ec06af8495f693ff22720cc1c0",
+  "reading": {
+    "en": {
+      "contribution": "Counting labeled perfect matchings with bounded codegree.",
+      "credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+      "motivation": "Parallel edges allow each local choice to retain its multiplicity.",
+      "statement": "For fixed $r\\ge3$ there is $C_r>0$ such that if $\\delta=(1+\\binom r2\\Delta_2)/K\\le1/2$, then the number of labeled perfect matchings is at most $(K/e^{r-1})^{N/r}\\exp(C_r N\\delta^{1/(r-1)})$.",
+      "title": "Counting labeled perfect matchings with bounded codegree"
+    },
+    "zh": {
+      "contribution": "共度受限的带标号完美匹配计数。",
+      "credit": "Guo、Kuang 和 Wang 在原文中给出了证明。",
+      "motivation": "平行边使局部选择的重数得以保留。",
+      "statement": "对固定的 $r\\ge3$，存在常数 $C_r>0$，若 $\\delta=(1+\\binom r2\\Delta_2)/K\\le1/2$，则带标号完美匹配数至多为 $(K/e^{r-1})^{N/r}\\exp(C_r N\\delta^{1/(r-1)})$。",
+      "title": "共度受限的带标号完美匹配计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083419-7DCD-GKWLabeledMatchingBound",
+  "review_scope": {
+    "boundary_cases": "With fewer than two vertices the maximum pair codegree is zero.",
+    "correspondence": {
+      "conclusion": "For fixed $r\\ge3$ there is $C_r>0$ such that if $\\delta=(1+\\binom r2\\Delta_2)/K\\le1/2$, then the number of labeled perfect matchings is at most $(K/e^{r-1})^{N/r}\\exp(C_r N\\delta^{1/(r-1)})$.",
+      "correspondence": "Each label maps to a vertex set and need not be injective. Unique incidence in the chosen label set is the perfect matching condition.",
+      "definitions": "Use a finite $r$-uniform multihypergraph on $N$ vertices with distinct edge labels, maximum degree at most $K>0$ and maximum pair codegree $\\Delta_2$, counting multiplicity. A perfect matching covers each vertex exactly once.",
+      "hypotheses": "Use a finite $r$-uniform multihypergraph on $N$ vertices with distinct edge labels, maximum degree at most $K>0$ and maximum pair codegree $\\Delta_2$, counting multiplicity. A perfect matching covers each vertex exactly once.",
+      "reviewer": "site-review-ug0i1dLJfLSBVXZYX6Y4LI36_ZqPk0RJMdABEzwzH3Y",
+      "scope": "p. 21, Lemma A.1",
+      "source_statement": "Lemma A.1 . Fix an integer r\\geq 3 . Let \\mathcal{H} be an r -uniform multihypergraph on N vertices, with distinguishable parallel edges, maximum degree at most K , and maximum codegree \\Delta_{2} , both counted with multiplicities. If the ratio satisfies \\delta=\\frac{1+\\binom{r}{2}\\Delta_{2}}{K}\\leq\\frac{1}{2}, then its number M(\\mathcal{H}) of labeled perfect matchings satisfies M(\\mathcal{H})\\leq\\left(\\frac{K}{e^{r-1}}\\right)^{N/r}\\exp\\bigl(O_{r}(N\\delta^{1/(r-1)})\\bigr). (A.1)"
+    },
+    "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+    "domains": "Use a finite $r$-uniform multihypergraph on $N$ vertices with distinct edge labels, maximum degree at most $K>0$ and maximum pair codegree $\\Delta_2$, counting multiplicity. A perfect matching covers each vertex exactly once.",
+    "nonvacuity": "Disjoint edges with sufficiently large degree bound satisfy the ratio hypothesis.",
+    "preparer": "site-publication-a09891020eca40ec06af8495f693ff22720cc1c0",
+    "reviewer": "site-review-ug0i1dLJfLSBVXZYX6Y4LI36_ZqPk0RJMdABEzwzH3Y",
+    "source_sha256": "33baf384164e0f738e3214453bf6c544e28d12150ebb6cefb993e1d3379c11b9",
+    "target_digest": "908ee3ad1fb70c7245c038611e957f98464ebb3cf6d2a8c65def1abc02b41831"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manting Guo",
+      "Peiru Kuang",
+      "Yan Wang"
+    ],
+    "locator": "p. 21, Lemma A.1",
+    "path": "README.md",
+    "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+    "revision": "a09891020eca40ec06af8495f693ff22720cc1c0",
+    "sha256": "33baf384164e0f738e3214453bf6c544e28d12150ebb6cefb993e1d3379c11b9"
+  },
+  "source_digest": "33baf384164e0f738e3214453bf6c544e28d12150ebb6cefb993e1d3379c11b9",
+  "sources": {
+    "README.md": {
+      "sha256": "33baf384164e0f738e3214453bf6c544e28d12150ebb6cefb993e1d3379c11b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\nabbrev GKWPoint (q d : ℕ) := Fin d → Fin q\n\ndef gkwCube {q d : ℕ} (B : Set (GKWPoint q d)) (r : ℕ) : Prop :=\n  ∃ (S : Finset (Fin d)) (a : GKWPoint q d),\n    S.card = r ∧ B = {x | ∀ i, i ∉ S → x i = a i}\n\ndef gkwPartitions (q d : ℕ) (D : Set ℕ) (A : Set (GKWPoint q d)) :=\n  {P : Set (Set (GKWPoint q d)) |\n    (∀ B ∈ P, ∃ r ∈ D, gkwCube B r) ∧\n    P.Pairwise Disjoint ∧ ⋃₀ P = A}\n\nnoncomputable def gkwF (q d : ℕ) (D : Set ℕ) : ℝ :=\n  (gkwPartitions q d D Set.univ).ncard\n\nnoncomputable def gkwN (d : ℕ) : ℝ := (2 : ℝ)^(d-1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 3 ≤ r → ∃ C : ℝ, 0 < C ∧\n    ∀ N m : ℕ, ∀ E : Fin m → Finset (Fin N), (∀ i, (E i).card = r) →\n    ∀ K : ℝ, 0 < K →\n    (∀ v, ((Finset.univ.filter fun i => v ∈ E i).card : ℝ) ≤ K) →\n    let Δ := Finset.univ.sup fun p : Fin N × Fin N =>\n      if p.1 ≠ p.2 then (Finset.univ.filter fun i => p.1 ∈ E i ∧ p.2 ∈ E i).card else 0\n    let δ := (1 + (Nat.choose r 2 : ℝ) * Δ)/K\n    let M := Finset.univ.filter fun S : Finset (Fin m) =>\n      ∀ v : Fin N, ∃! i, i ∈ S ∧ v ∈ E i\n    δ ≤ 1/2 → (M.card : ℝ) ≤ (K / Real.exp (r-1 : ℝ))^((N:ℝ)/r) *\n      Real.exp (C * N * δ^(1/((r:ℝ)-1)))\n",
+    "state": "preparing",
+    "target_digest": "908ee3ad1fb70c7245c038611e957f98464ebb3cf6d2a8c65def1abc02b41831"
+  },
+  "target_id": "proposition"
+}
